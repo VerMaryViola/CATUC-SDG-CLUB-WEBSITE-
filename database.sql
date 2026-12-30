@@ -63,3 +63,23 @@ CREATE TABLE activity_participants(
     FOREIGN KEY (activity_id) REFERENCES activities(activity_id),
     FOREIGN KEY (member_id) REFERENCES members(member_id)
 );
+CREATE TABLE contact_messages(
+    message_id INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    subject TEXT,
+    message TEXT NOT NULL,
+    submitted_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    status TEXT DEFAULT 'unread'
+);
+
+
+CREATE TABLE gallery_images(
+    image_id INTEGER PRIMARY KEY,
+    activity_id INTEGER,
+    title TEXT NOT NULL,
+    image_path TEXT NOT NULL,
+    caption TEXT,
+    uploaded_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (activity_id) REFERENCES activities(activity_id)
+);
